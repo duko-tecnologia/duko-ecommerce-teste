@@ -1,8 +1,69 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><title>Duko Ecommerce - teste</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duko Ecommerce - teste</title>
+
+<script src="https://www.google.com/recaptcha/api.js"></script>
+<script>
+ function timestamp() { var response = document.getElementById("g-recaptcha-response"); if (response == null || response.value.trim() == "") {var elems = JSON.parse(document.getElementsByName("captcha_settings")[0].value);elems["ts"] = JSON.stringify(new Date().getTime());document.getElementsByName("captcha_settings")[0].value = JSON.stringify(elems); } } setInterval(timestamp, 500);
+</script>
+
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 480px; margin: 32px auto; padding: 0 16px; line-height: 1.5; color: #1a1a1a; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  p.sub { margin-top: 0; color: #555; }
+  label, legend { display: block; font-weight: 600; margin-top: 16px; }
+  input[type="text"], input[type="email"], select { width: 100%; padding: 10px; font-size: 1rem; box-sizing: border-box; margin-top: 4px; }
+  fieldset { border: 1px solid #ccc; border-radius: 6px; margin-top: 16px; padding: 8px 12px 12px; }
+  fieldset label { display: inline-block; font-weight: 400; margin: 8px 20px 0 0; }
+  .g-recaptcha { margin-top: 20px; }
+  input[type="submit"] { margin-top: 20px; padding: 12px 24px; font-size: 1rem; cursor: pointer; }
+</style>
+</head>
 <body>
-  <h1>Duko Ecommerce</h1>
-  <p>Página de testes do formulário.</p>
+
+<h1>Duko Ecommerce</h1>
+<p class="sub">Cadastre-se para receber novidades da loja.</p>
+
+<form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&orgId=00Dg800000W6cmX" method="POST">
+
+<input type="hidden" name="captcha_settings" value='{"keyname":"Duko_site","fallback":"true","orgId":"00Dg800000W6cmX","ts":""}'>
+<input type="hidden" name="oid" value="00Dg800000W6cmX">
+<input type="hidden" name="retURL" value="https://duko-tecnologia.github.io/duko-ecommerce-teste/obrigado.html">
+
+<label for="first_name">Nome</label>
+<input id="first_name" maxlength="40" name="first_name" type="text" required>
+
+<label for="last_name">Sobrenome</label>
+<input id="last_name" maxlength="80" name="last_name" type="text" required>
+
+<label for="email">E-mail</label>
+<input id="email" maxlength="80" name="email" type="email" required>
+
+<label for="00Ng800001VvLLn">Categoria de interesse</label>
+<select id="00Ng800001VvLLn" name="00Ng800001VvLLn" title="Categoria de interesse">
+  <option value="">Selecione</option>
+  <option value="Consoles">Consoles</option>
+  <option value="Jogos">Jogos</option>
+  <option value="Acessórios">Acessórios</option>
+  <option value="Gift cards">Gift cards</option>
+</select>
+
+<fieldset>
+  <legend>Aceita comunicações de marketing?</legend>
+  <label for="marketing_sim"><input id="marketing_sim" name="00Ng800001VtLIU" type="radio" value="1" required> Sim</label>
+  <label for="marketing_nao"><input id="marketing_nao" name="00Ng800001VtLIU" type="radio" value="0" required> Não</label>
+</fieldset>
+
+<input type="hidden" id="lead_source" name="lead_source" value="Web">
+
+<div class="g-recaptcha" data-sitekey="6LcxgkguAAAAAEMe-yZ005QPpNBtE3MU9Fw63h7M"></div>
+
+<input type="submit" name="submit" value="Enviar">
+
+</form>
+
 </body>
 </html>
